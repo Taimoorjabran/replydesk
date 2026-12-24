@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ReplyDesk.Scheduler.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ReplyDesk.Scheduler.Tests.csproj" />
+  </Folder>
+</Solution>

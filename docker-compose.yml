@@ -1,0 +1,19 @@
+# Backend services. Run Supabase with `supabase start` and the web app with `npm run dev:web`.
+services:
+  api:
+    build: ./services/api
+    env_file: .env
+    environment:
+      AI_SERVICE_URL: http://ai:8000
+    ports: ["4000:4000"]
+    depends_on: [ai]
+
+  ai:
+    build: ./services/ai
+    env_file: .env
+    ports: ["8000:8000"]
+
+  scheduler:
+    build: ./services/scheduler
+    env_file: .env
+    ports: ["5080:8080"]

@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: ReplyDesk API
+  version: 0.1.0
+  description: "Public REST API for ReplyDesk workspaces. Authenticate with `Authorization: Bearer <api key>`."
+servers:
+  - url: http://localhost:4000
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+  schemas:
+    Contact:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: [string, "null"] }
+        email: { type: [string, "null"], format: email }
+        phone: { type: [string, "null"] }
+        tags: { type: array, items: { type: string } }
+    NewContact:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        tags: { type: array, items: { type: string } }
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200": { description: OK }
+  /v1/contacts:
+    get:
+      summary: List contacts
+      security: [{ apiKey: [] }]
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        "200":
+          description: Contacts, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Contact" } }
+        "401": { description: Missing or invalid API key }
+    post:
+      summary: Create a contact
+      security: [{ apiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewContact" }
+      responses:
+        "201": { description: Created }
+        "400": { description: Invalid body }
+        "401": { description: Missing or invalid API key }

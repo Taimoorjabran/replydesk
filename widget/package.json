@@ -1,0 +1,14 @@
+{
+  "name": "@replydesk/widget",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --format=iife --target=es2019 --outfile=dist/replydesk.js",
+    "dev": "esbuild src/index.ts --bundle --format=iife --outfile=dist/replydesk.js --servedir=. --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

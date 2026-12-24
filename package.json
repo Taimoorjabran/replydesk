@@ -1,0 +1,15 @@
+{
+  "name": "replydesk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-powered customer inbox for small businesses: live chat widget, RAG support bot, campaigns and a public API.",
+  "workspaces": ["apps/web", "services/api", "widget"],
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run dev -w services/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": { "node": ">=20" }
+}

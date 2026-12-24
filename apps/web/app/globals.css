@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Brand tokens, matched to taimoorjabran's portfolio: navy hero, blue-600 accent. */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #2563eb;        /* blue-600 */
+  --color-brand-strong: #1d4ed8; /* blue-700 */
+  --color-brand-soft: #60a5fa;   /* blue-400 */
+  --color-navy: #0b1437;
+  --color-navy-deep: #050a1f;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+}
+
+.hero-bg {
+  background: radial-gradient(ellipse at top right, #1e3a8a 0%, var(--color-navy) 45%, var(--color-navy-deep) 100%);
+}
