@@ -53,10 +53,12 @@ Prerequisites: Node 20+, .NET 10 SDK, Python 3.9+, [Supabase CLI](https://supaba
 cp .env.example .env          # fill in keys
 supabase start                # local Postgres, Auth, Realtime
 supabase db reset             # apply migrations + seed
-npm install
+npm ci                        # install exactly what package-lock.json pins
 npm run dev:web               # http://localhost:3000
 npm run dev:api               # http://localhost:4000  (Swagger at /docs)
 ```
+
+> Use `npm ci`, not `npm install`, for a fresh setup. npm 11 has a bug where `npm install` rewrites the lockfile and drops the native CSS binaries Tailwind needs (`lightningcss-*`), so the dashboard fails with `Cannot find module '../lightningcss.<platform>.node'`. npm 12+ handles this correctly. If you hit it, run `npm ci` to restore a clean install.
 
 AI service and scheduler:
 
