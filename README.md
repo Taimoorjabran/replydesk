@@ -5,7 +5,7 @@
 [![CI](https://github.com/taimoorjabran/replydesk/actions/workflows/ci.yml/badge.svg)](https://github.com/taimoorjabran/replydesk/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-> **Live demo:** _coming soon_ · **2-minute walkthrough:** _coming soon_
+> **Live demo:** [taimoorjabran.github.io/replydesk](https://taimoorjabran.github.io/replydesk/) (landing page and inbox UI with sample data) · **2-minute walkthrough:** _coming soon_
 
 <!-- Replace with a GIF of the inbox + widget once the UI exists -->
 
